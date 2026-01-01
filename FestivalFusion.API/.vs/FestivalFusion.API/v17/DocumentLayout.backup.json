@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{9F72270E-989F-4FEE-B5DF-458526708C7D}|..\\FestivalFusion.Tests\\FestivalFusion.Tests.csproj|d:\\projects\\festivalfusion\\festivalfusion.tests\\controllers\\authcontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -58,14 +66,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\data\\festivalcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|solutionrelative:data\\festivalcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{515E1B94-E996-4DE8-A31D-CA0CA8C0478F}|FestivalFusion.API.csproj|d:\\projects\\festivalfusion\\festivalfusion.api\\repositories\\implementation\\tokenrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -223,37 +223,76 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "AuthControllerTests.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\AuthControllerTests.cs",
               "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\AuthControllerTests.cs",
               "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\AuthControllerTests.cs",
               "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\AuthControllerTests.cs",
-              "ViewState": "AgIAAMEAAAAAAAAAAAAswNcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-22T11:46:18.469Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ContactControllerTests.cs",
-              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
-              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
-              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
-              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
-              "ViewState": "AgIAAEYAAAAAAAAAAAAQwFYAAAAiAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "SponsorControllerTests.cs",
+              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
+              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
+              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
+              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAowLoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-22T11:43:25.846Z",
+              "WhenOpened": "2025-11-22T11:36:36.552Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
+              "Title": "VenueControllerTests.cs",
+              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
+              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
+              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
+              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
+              "ViewState": "AgIAAJ0AAAAAAAAAAAAswKEAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T11:24:55.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-13T13:28:46.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAAAHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-13T13:29:19.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "BlogsControllerTests.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\BlogsControllerTests.cs",
               "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\BlogsControllerTests.cs",
@@ -267,32 +306,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "SponsorControllerTests.cs",
-              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
-              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
-              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
-              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\SponsorControllerTests.cs",
-              "ViewState": "AgIAAIkAAAAAAAAAAAAowLoAAAABAAAAAAAAAA==",
+              "Title": "ContactControllerTests.cs",
+              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
+              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
+              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
+              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\ContactControllerTests.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAQwFYAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-22T11:36:36.552Z",
+              "WhenOpened": "2025-11-22T11:43:25.846Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "VenueControllerTests.cs",
-              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
-              "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
-              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
-              "RelativeToolTip": "..\\FestivalFusion.Tests\\Controllers\\VenueControllerTests.cs",
-              "ViewState": "AgIAAJ0AAAAAAAAAAAAswKEAAAAiAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-22T11:24:55.63Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "ArtistControllerTests.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\ArtistControllerTests.cs",
               "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\ArtistControllerTests.cs",
@@ -305,7 +331,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "AuthController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
@@ -318,7 +344,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "FestivalControllerTests.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\Controllers\\FestivalControllerTests.cs",
               "RelativeDocumentMoniker": "..\\FestivalFusion.Tests\\Controllers\\FestivalControllerTests.cs",
@@ -339,11 +365,12 @@
               "RelativeToolTip": "Repositories\\Implementation\\TokenRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T11:34:26.351Z"
+              "WhenOpened": "2025-11-16T11:34:26.351Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 12,
               "Title": "ContactController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\ContactController.cs",
               "RelativeDocumentMoniker": "Controllers\\ContactController.cs",
@@ -351,11 +378,12 @@
               "RelativeToolTip": "Controllers\\ContactController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAuwBYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T14:25:10.027Z"
+              "WhenOpened": "2025-10-13T14:25:10.027Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 15,
               "Title": "ArtistController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\ArtistController.cs",
               "RelativeDocumentMoniker": "Controllers\\ArtistController.cs",
@@ -363,23 +391,25 @@
               "RelativeToolTip": "Controllers\\ArtistController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAKkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T11:52:01.315Z"
+              "WhenOpened": "2025-11-17T11:52:01.315Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "AuthDbContext.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Data\\AuthDbContext.cs",
               "RelativeDocumentMoniker": "Data\\AuthDbContext.cs",
               "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Data\\AuthDbContext.cs",
               "RelativeToolTip": "Data\\AuthDbContext.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACIAAAAAAAAAAIBJwDYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-15T19:04:31.45Z"
+              "WhenOpened": "2025-11-15T19:04:31.45Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "RegisterRequestDto.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Models\\DTO\\RegisterRequestDto.cs",
               "RelativeDocumentMoniker": "Models\\DTO\\RegisterRequestDto.cs",
@@ -387,11 +417,12 @@
               "RelativeToolTip": "Models\\DTO\\RegisterRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T10:45:34.395Z"
+              "WhenOpened": "2025-11-16T10:45:34.395Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 13,
               "Title": "SponsorController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\SponsorController.cs",
               "RelativeDocumentMoniker": "Controllers\\SponsorController.cs",
@@ -399,23 +430,12 @@
               "RelativeToolTip": "Controllers\\SponsorController.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAAAuwKMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T13:51:41.037Z"
+              "WhenOpened": "2025-10-13T13:51:41.037Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAADAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-13T13:28:46.573Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
               "Title": "FestivalController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\FestivalController.cs",
               "RelativeDocumentMoniker": "Controllers\\FestivalController.cs",
@@ -423,11 +443,12 @@
               "RelativeToolTip": "Controllers\\FestivalController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAALYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T14:01:26.601Z"
+              "WhenOpened": "2025-07-13T14:01:26.601Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 14,
               "Title": "VenueController.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Controllers\\VenueController.cs",
               "RelativeDocumentMoniker": "Controllers\\VenueController.cs",
@@ -435,11 +456,12 @@
               "RelativeToolTip": "Controllers\\VenueController.cs",
               "ViewState": "AgIAAIgAAAAAAAAAAAAswKUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-17T12:17:47.514Z"
+              "WhenOpened": "2025-11-17T12:17:47.514Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 17,
               "Title": "FestivalContext.cs",
               "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Data\\FestivalContext.cs",
               "RelativeDocumentMoniker": "Data\\FestivalContext.cs",
@@ -447,7 +469,8 @@
               "RelativeToolTip": "Data\\FestivalContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T13:28:22.858Z"
+              "WhenOpened": "2025-07-13T13:28:22.858Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -459,19 +482,8 @@
               "RelativeToolTip": "Models\\DTO\\LoginRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T11:24:58.061Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAIBJwG0AAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T13:29:19.395Z"
+              "WhenOpened": "2025-11-16T11:24:58.061Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -483,7 +495,8 @@
               "RelativeToolTip": "Repositories\\Interface\\ITokenRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T11:32:51.112Z"
+              "WhenOpened": "2025-11-16T11:32:51.112Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -495,7 +508,8 @@
               "RelativeToolTip": "Migrations\\AuthDb\\20251116112352_Initial Migration for Auth .cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T11:23:53.149Z"
+              "WhenOpened": "2025-11-16T11:23:53.149Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -507,7 +521,8 @@
               "RelativeToolTip": "Models\\DTO\\LoginResponseDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-16T11:25:48.061Z"
+              "WhenOpened": "2025-11-16T11:25:48.061Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -519,7 +534,8 @@
               "RelativeToolTip": "Models\\Domain\\Blog.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T17:43:54.758Z"
+              "WhenOpened": "2025-09-03T17:43:54.758Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -531,7 +547,8 @@
               "RelativeToolTip": "Models\\DTO\\AddBlogRequestDto.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAxwAwAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:43:58.847Z"
+              "WhenOpened": "2025-10-21T19:43:58.847Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -543,7 +560,8 @@
               "RelativeToolTip": "Models\\DTO\\BlogDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:42:51.436Z"
+              "WhenOpened": "2025-10-21T19:42:51.436Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -555,7 +573,8 @@
               "RelativeToolTip": "Repositories\\Interface\\IBlogRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:45:31.247Z"
+              "WhenOpened": "2025-10-21T19:45:31.247Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -567,7 +586,8 @@
               "RelativeToolTip": "Models\\Domain\\Artist.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T13:25:04.468Z"
+              "WhenOpened": "2025-07-13T13:25:04.468Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -579,7 +599,8 @@
               "RelativeToolTip": "Repositories\\Implementation\\ContactRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T14:54:39.305Z"
+              "WhenOpened": "2025-10-21T14:54:39.305Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -591,7 +612,8 @@
               "RelativeToolTip": "Models\\DTO\\UpdateBlogRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:44:46.858Z"
+              "WhenOpened": "2025-10-21T19:44:46.858Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -603,7 +625,8 @@
               "RelativeToolTip": "Repositories\\Implementation\\BlogRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T19:57:52.668Z"
+              "WhenOpened": "2025-10-21T19:57:52.668Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -615,7 +638,8 @@
               "RelativeToolTip": "Models\\Domain\\Venue.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T12:18:46.234Z"
+              "WhenOpened": "2025-10-23T12:18:46.234Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -627,7 +651,8 @@
               "RelativeToolTip": "Models\\DTO\\AddContactRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T14:50:43.772Z"
+              "WhenOpened": "2025-10-21T14:50:43.772Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -639,7 +664,8 @@
               "RelativeToolTip": "Models\\DTO\\ContactDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T14:50:15.206Z"
+              "WhenOpened": "2025-10-21T14:50:15.206Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -651,7 +677,8 @@
               "RelativeToolTip": "Models\\DTO\\UpdateSponsorRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-16T20:52:20.934Z"
+              "WhenOpened": "2025-10-16T20:52:20.934Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -663,7 +690,8 @@
               "RelativeToolTip": "Models\\DTO\\UpdateArtistRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-16T20:46:15.813Z"
+              "WhenOpened": "2025-10-16T20:46:15.813Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -675,7 +703,8 @@
               "RelativeToolTip": "Models\\DTO\\SponsorDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T18:12:07.185Z"
+              "WhenOpened": "2025-10-13T18:12:07.185Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -685,9 +714,10 @@
               "RelativeDocumentMoniker": "Repositories\\Implementation\\SponsorRepository.cs",
               "ToolTip": "D:\\Projects\\FestivalFusion\\FestivalFusion.API\\Repositories\\Implementation\\SponsorRepository.cs",
               "RelativeToolTip": "Repositories\\Implementation\\SponsorRepository.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAEBdwDkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA+wDkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:40:23.856Z"
+              "WhenOpened": "2025-10-13T17:40:23.856Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -699,7 +729,8 @@
               "RelativeToolTip": "Repositories\\Implementation\\VenueRepository.cs",
               "ViewState": "AgIAAC0AAAAAAAAAAAAQwDAAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:39:06.807Z"
+              "WhenOpened": "2025-10-13T17:39:06.807Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -711,7 +742,8 @@
               "RelativeToolTip": "Repositories\\Implementation\\ArtistRepository.cs",
               "ViewState": "AgIAAC0AAAAAAAAAAAAowAkAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:38:37.605Z"
+              "WhenOpened": "2025-10-13T17:38:37.605Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -723,7 +755,8 @@
               "RelativeToolTip": "Repositories\\Interface\\ISponsorRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:36:44.589Z"
+              "WhenOpened": "2025-10-13T17:36:44.589Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -735,7 +768,8 @@
               "RelativeToolTip": "Repositories\\Interface\\IVenueRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:35:59.088Z"
+              "WhenOpened": "2025-10-13T17:35:59.088Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -747,7 +781,8 @@
               "RelativeToolTip": "Repositories\\Interface\\IArtistRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T17:35:45.608Z"
+              "WhenOpened": "2025-10-13T17:35:45.608Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -759,7 +794,8 @@
               "RelativeToolTip": "Models\\DTO\\AddSponsorRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-13T14:28:08.016Z"
+              "WhenOpened": "2025-10-13T14:28:08.016Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -771,7 +807,8 @@
               "RelativeToolTip": "Models\\DTO\\AddArtistRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-10T11:40:05.413Z"
+              "WhenOpened": "2025-10-10T11:40:05.413Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -783,7 +820,8 @@
               "RelativeToolTip": "Models\\DTO\\UpdateFestivalRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-08T20:25:07.601Z"
+              "WhenOpened": "2025-10-08T20:25:07.601Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -795,7 +833,8 @@
               "RelativeToolTip": "Migrations\\20250903175144_BlogsAdded.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T17:51:45.302Z"
+              "WhenOpened": "2025-09-03T17:51:45.302Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -807,7 +846,8 @@
               "RelativeToolTip": "Models\\Domain\\Contact.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T17:38:48.456Z"
+              "WhenOpened": "2025-09-03T17:38:48.456Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -819,7 +859,8 @@
               "RelativeToolTip": "Models\\Domain\\Sponsor.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T17:37:30.135Z"
+              "WhenOpened": "2025-09-03T17:37:30.135Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -831,7 +872,8 @@
               "RelativeToolTip": "Repositories\\Interface\\IFestivalRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T14:29:22.814Z"
+              "WhenOpened": "2025-07-13T14:29:22.814Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -843,7 +885,8 @@
               "RelativeToolTip": "Repositories\\Implementation\\FestivalRepository.cs",
               "ViewState": "AgIAADEAAAAAAAAAAAAkwDwAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T14:18:59.635Z"
+              "WhenOpened": "2025-07-13T14:18:59.635Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -855,7 +898,8 @@
               "RelativeToolTip": "Models\\DTO\\FestivalDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T14:04:11.816Z"
+              "WhenOpened": "2025-07-13T14:04:11.816Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -867,7 +911,8 @@
               "RelativeToolTip": "Models\\DTO\\CreateFestivalRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T14:03:08.508Z"
+              "WhenOpened": "2025-07-13T14:03:08.508Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -879,7 +924,8 @@
               "RelativeToolTip": "Models\\Domain\\Ticket.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T13:25:24.869Z"
+              "WhenOpened": "2025-07-13T13:25:24.869Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -891,11 +937,8 @@
               "RelativeToolTip": "Models\\Domain\\Festival.cs",
               "ViewState": "AgIAAAEAAAAAAAAAAAAAwAkAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-13T13:24:19.38Z"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+              "WhenOpened": "2025-07-13T13:24:19.38Z",
+              "EditorCaption": ""
             }
           ]
         }

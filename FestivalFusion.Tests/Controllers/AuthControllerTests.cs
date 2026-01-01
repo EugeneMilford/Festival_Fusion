@@ -124,7 +124,7 @@ namespace FestivalFusion.Tests.Controllers
 
             var obj = Assert.IsType<ObjectResult>(result);
 
-            // Instead of strictly relying on StatusCode, assert that the ObjectResult contains Problem/Validation details
+            // Assert that the ObjectResult contains Problem/Validation details
             Assert.True(IsValidationProblemResult(obj), "Expected a validation/problem response indicating invalid role(s).");
         }
 
