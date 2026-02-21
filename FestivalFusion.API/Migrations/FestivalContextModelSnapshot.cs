@@ -55,6 +55,57 @@ namespace FestivalFusion.API.Migrations
                     b.ToTable("Artists");
                 });
 
+            modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Booking", b =>
+                {
+                    b.Property<Guid>("BookingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("BookingStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("FestivalId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NumberOfTickets")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PaymentStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PerformanceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TicketType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("UserEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("BookingId");
+
+                    b.HasIndex("FestivalId");
+
+                    b.HasIndex("PerformanceId");
+
+                    b.ToTable("Bookings");
+                });
+
             modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Festival", b =>
                 {
                     b.Property<int>("FestivalId")
@@ -94,6 +145,52 @@ namespace FestivalFusion.API.Migrations
                     b.ToTable("Festivals");
                 });
 
+            modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Performance", b =>
+                {
+                    b.Property<int>("PerformanceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PerformanceId"));
+
+                    b.Property<int>("ArtistId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AvailableTickets")
+                        .HasColumnType("int");
+
+                    b.Property<TimeSpan>("EndTime")
+                        .HasColumnType("time");
+
+                    b.Property<int>("FestivalId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("PerformanceDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PerformanceTitle")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("StartTime")
+                        .HasColumnType("time");
+
+                    b.Property<decimal>("TicketPrice")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("PerformanceId");
+
+                    b.HasIndex("ArtistId");
+
+                    b.HasIndex("FestivalId");
+
+                    b.ToTable("Performances");
+                });
+
             modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Ticket", b =>
                 {
                     b.Property<int>("TicketId")
@@ -103,6 +200,7 @@ namespace FestivalFusion.API.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TicketId"));
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("PurchaseDate")
@@ -245,6 +343,43 @@ namespace FestivalFusion.API.Migrations
                     b.HasKey("SponsorId");
 
                     b.ToTable("Sponsors");
+                });
+
+            modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Booking", b =>
+                {
+                    b.HasOne("FestivalFusion.API.Modals.Domain.Festival", "Festival")
+                        .WithMany()
+                        .HasForeignKey("FestivalId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FestivalFusion.API.Modals.Domain.Performance", "Performance")
+                        .WithMany()
+                        .HasForeignKey("PerformanceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Festival");
+
+                    b.Navigation("Performance");
+                });
+
+            modelBuilder.Entity("FestivalFusion.API.Modals.Domain.Performance", b =>
+                {
+                    b.HasOne("FestivalFusion.API.Modals.Domain.Artist", "Artist")
+                        .WithMany()
+                        .HasForeignKey("ArtistId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FestivalFusion.API.Modals.Domain.Festival", "Festival")
+                        .WithMany()
+                        .HasForeignKey("FestivalId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Artist");
+
+                    b.Navigation("Festival");
                 });
 #pragma warning restore 612, 618
         }

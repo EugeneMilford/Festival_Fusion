@@ -561,7 +561,3 @@
     animation: slideDown 0.4s ease-out;
   }
   
-  @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: tran

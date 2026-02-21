@@ -1,0 +1,10 @@
+2026-01-05 20:22:27.169 +02:00 [INF] Now listening on: https://localhost:7164
+2026-01-05 20:22:27.216 +02:00 [INF] Now listening on: http://localhost:5035
+2026-01-05 20:22:27.301 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-01-05 20:22:27.304 +02:00 [INF] Hosting environment: Development
+2026-01-05 20:22:27.306 +02:00 [INF] Content root path: D:\Projects\FestivalFusion\FestivalFusion.API
+2026-01-05 20:25:53.513 +02:00 [INF] Now listening on: https://localhost:7164
+2026-01-05 20:25:53.592 +02:00 [INF] Now listening on: http://localhost:5035
+2026-01-05 20:25:53.707 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-01-05 20:25:53.762 +02:00 [INF] Hosting environment: Development
+2026-01-05 20:25:53.774 +02:00 [INF] Content root path: D:\Projects\FestivalFusion\FestivalFusion.API

@@ -1,3 +1,4 @@
+<!-- festival-list.component.html -->
 <div class="container">
 
   <!-- Breadcrumb for Festivals -->
@@ -76,6 +77,13 @@
                 <i class="bi bi-pencil"></i> Edit
               </a>
               
+              <!-- 🆕 Book Now button: Available for EVERYONE (including Readers) -->
+              <a 
+                class="btn btn-sm btn-success"
+                [routerLink]="['/admin/booking/add', festival.festivalId]">
+                <i class="bi bi-ticket-perforated"></i> Book Now
+              </a>
+              
               <!-- Read More button: Available for everyone -->
               <button 
                 class="btn btn-sm btn-outline-secondary" 
@@ -139,6 +147,14 @@
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
           <i class="bi bi-x-circle"></i> Close
         </button>
+        
+        <!-- 🆕 Book Now button in modal: Available for everyone -->
+        <a 
+          [routerLink]="['/admin/booking/add', selectedFestival.festivalId]" 
+          class="btn btn-success" 
+          data-bs-dismiss="modal">
+          <i class="bi bi-ticket-perforated"></i> Book Now
+        </a>
         
         <!-- Edit button in modal: Only for Writer, Editor, Moderator -->
         <a 

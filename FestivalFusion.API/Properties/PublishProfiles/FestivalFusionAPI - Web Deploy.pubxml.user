@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <History>True|2026-02-12T18:45:57.0702831Z||;True|2026-02-11T16:44:44.1247914+02:00||;True|2026-02-11T16:13:25.1651099+02:00||;True|2026-02-11T15:33:55.3976179+02:00||;True|2026-02-11T15:30:28.8420247+02:00||;True|2026-02-11T14:35:05.5677343+02:00||;True|2026-02-11T13:08:39.2031497+02:00||;True|2026-02-02T10:30:02.5942835+02:00||;True|2026-01-30T15:19:04.2050808+02:00||;True|2026-01-30T13:42:21.7034672+02:00||;True|2026-01-09T14:16:41.3467919+02:00||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <AzureDBConnectionStrings Include="Data Source=festivalfusionserver.database.windows.net,1433;Initial Catalog=FestivalFusionDb" />
+    <AzureDBConnectionStrings Include="REDACTED" />
+  </ItemGroup>
+</Project>

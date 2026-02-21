@@ -6,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { User } from '../models/user.model';
 import { environment } from '../../../../../environments/environment';
 import { RegisterRequest } from '../models/register-request.model';
+import { RegisterResponse } from '../models/register-response.model';
 
 @Injectable({
   providedIn: 'root'
@@ -18,15 +19,21 @@ export class AuthService {
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${environment.apiBaseUrl}/api/auth/login`, {
+      //                                                         
       email: request.email,
       password: request.password
     });
   }
-
-  register(request: RegisterRequest): Observable<any> {
-    return this.http.post(`${environment.apiBaseUrl}/api/auth/register`, {
+  
+  register(request: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${environment.apiBaseUrl}/api/auth/register`, {
+      //                                                        
       email: request.email,
       password: request.password,
+      firstName: request.firstName,
+      lastName: request.lastName,
+      address: request.address,
+      phoneNumber: request.phoneNumber,
       roles: request.roles
     });
   }
@@ -34,6 +41,8 @@ export class AuthService {
   setUser(user: User): void {
     this.$user.next(user);
     localStorage.setItem('user-email', user.email);
+    localStorage.setItem('user-firstname', user.firstName);
+    localStorage.setItem('user-lastname', user.lastName);
     localStorage.setItem('user-roles', user.roles.join(','));
   }
 
@@ -43,11 +52,15 @@ export class AuthService {
 
   getUser(): User | undefined {
     const email = localStorage.getItem('user-email');
+    const firstName = localStorage.getItem('user-firstname');
+    const lastName = localStorage.getItem('user-lastname');
     const roles = localStorage.getItem('user-roles');
 
-    if (email && roles) {
+    if (email && roles && firstName && lastName) {
       const user: User = {
         email: email,
+        firstName: firstName,
+        lastName: lastName,
         roles: roles.split(',')
       };
 

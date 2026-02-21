@@ -1,5 +1,5 @@
 import { Component, OnDestroy } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { FestivalService } from '../services/festival.service';
 import { FormsModule } from '@angular/forms';
@@ -7,7 +7,7 @@ import { AddFestivalRequest } from '../models/add-festival-request';
 
 @Component({
   selector: 'app-add-festival',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './add-festival.component.html',
   styleUrl: './add-festival.component.css'
 })

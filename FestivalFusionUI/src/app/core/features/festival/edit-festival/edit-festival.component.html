@@ -1,114 +1,142 @@
 <div class="container">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb bg-white px-3 py-2 rounded-3 shadow-sm">
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/home']" class="text-decoration-none fw-bold">
+          <i class="bi bi-house-door"></i> Home
+        </a>
+      </li>
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/admin/festival']" class="text-decoration-none fw-bold">
+          Festivals
+        </a>
+      </li>
+      <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">
+        Edit Festival
+      </li>
+    </ol>
+  </nav>
 
-  <h3 class="mt-3">Edit Festival</h3>
+  <h3 class="mt-3 mb-4">Edit Festival</h3>
 
-  <ng-container *ngIf="festival;else notFound">
+  <ng-container *ngIf="festival; else notFound">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <form #form="ngForm" (ngSubmit)="onFormSubmit()" class="p-4 rounded-4 shadow-lg bg-white">
+          <div class="row gy-4">
+          
+            <div class="col-md-6">
+              <label class="form-label" for="festivalName">Name of Festival</label>
+              <input
+                type="text"
+                id="festivalName"
+                class="form-control"
+                name="festivalName"
+                [(ngModel)]="festival.festivalName"
+                required>
+            </div>
 
-    <form #form="ngForm" (ngSubmit)="onFormSubmit()">
-      <div class="row gy-4">
-      
-        <div class="col-md-6">
-          <label class="form-label" for="festivalName">Name of Festival</label>
-          <input
-            type="text"
-            id="festivalName"
-            class="form-control"
-            name="festivalName"
-            [(ngModel)]="festival.festivalName"
-            required>
-        </div>
+            <div class="col-md-6">
+              <label class="form-label" for="theme">Theme</label>
+              <input
+                type="text"
+                id="theme"
+                class="form-control"
+                name="theme"
+                [(ngModel)]="festival.theme"
+                required>
+            </div>
 
-        <div class="col-md-12">
-          <label class="form-label" for="festivalImageUrl">Festival Image URL</label>
-          <input
-            type="url"
-            id="festivalImageUrl"
-            class="form-control"
-            name="festivalImageUrl"
-            [(ngModel)]="festival.festivalImageUrl"
-            placeholder="https://example.com/image.jpg">
-        </div>
+            <div class="col-md-12">
+              <label class="form-label" for="festivalDescription">Festival Description</label>
+              <textarea
+                id="festivalDescription"
+                class="form-control"
+                name="festivalDescription"
+                [(ngModel)]="festival.festivalDescription"
+                rows="4"
+                required></textarea>
+            </div>
 
-        <!-- Image Preview -->
-        <div class="col-md-12" *ngIf="festival.festivalImageUrl">
-          <label class="form-label">Image Preview</label>
-          <div>
-            <img 
-              [src]="festival.festivalImageUrl" 
-              [alt]="festival.festivalName"
-              class="img-thumbnail"
-              style="max-height: 200px; object-fit: cover;">
+            <div class="col-md-12">
+              <label class="form-label" for="festivalImageUrl">Festival Image URL</label>
+              <input
+                type="url"
+                id="festivalImageUrl"
+                class="form-control"
+                name="festivalImageUrl"
+                [(ngModel)]="festival.festivalImageUrl"
+                placeholder="https://example.com/image.jpg">
+              <small class="text-muted">Paste the URL of the festival image</small>
+            </div>
+
+            <!-- Image Preview -->
+            <div class="col-md-12" *ngIf="festival.festivalImageUrl">
+              <label class="form-label">Image Preview</label>
+              <div>
+                <img 
+                  [src]="festival.festivalImageUrl" 
+                  [alt]="festival.festivalName"
+                  class="img-thumbnail"
+                  style="max-height: 300px; max-width: 100%; object-fit: cover;">
+              </div>
+            </div>
+        
+            <div class="col-md-6">
+              <label class="form-label" for="sponsor">Sponsor</label>
+              <input
+                type="text"
+                id="sponsor"
+                class="form-control"
+                name="sponsor"
+                [(ngModel)]="festival.sponsor"
+                required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="startDate">Start Date</label>
+              <input
+                type="date"
+                id="startDate"
+                class="form-control"
+                name="startDate"
+                [(ngModel)]="festival.startDate"
+                required>
+            </div>
+        
+            <div class="col-md-6">
+              <label class="form-label" for="endDate">End Date</label>
+              <input
+                type="date"
+                id="endDate"
+                class="form-control"
+                name="endDate"
+                [(ngModel)]="festival.endDate"
+                required>
+            </div>
+
+            <div class="col-12 text-center mt-4">
+              <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow me-2">
+                <i class="bi bi-check-circle"></i> Save Changes
+              </button>
+              <button type="button" class="btn btn-danger btn-lg px-5 rounded-pill shadow me-2" (click)="onDelete()">
+                <i class="bi bi-trash"></i> Delete Festival
+              </button>
+              <a [routerLink]="['/admin/festival']" class="btn btn-secondary btn-lg px-5 rounded-pill shadow">
+                <i class="bi bi-x-circle"></i> Cancel
+              </a>
+            </div>
           </div>
-        </div>
-    
-        <div class="col-md-12">
-          <label class="form-label" for="festivalDescription">Festival Description</label>
-          <textarea
-            id="festivalDescription"
-            class="form-control"
-            name="festivalDescription"
-            [(ngModel)]="festival.festivalDescription"
-            rows="3"
-            required></textarea>
-        </div>
-    
-        <div class="col-md-6">
-          <label class="form-label" for="theme">Theme</label>
-          <input
-            type="text"
-            id="theme"
-            class="form-control"
-            name="theme"
-            [(ngModel)]="festival.theme"
-            required>
-        </div>
-    
-        <div class="col-md-6">
-          <label class="form-label" for="sponsor">Sponsor</label>
-          <input
-            type="text"
-            id="sponsor"
-            class="form-control"
-            name="sponsor"
-            [(ngModel)]="festival.sponsor">
-        </div>
-
-        <div class="col-md-6">
-          <label class="form-label" for="startDate">Start Date</label>
-          <input
-            type="date"
-            id="startDate"
-            class="form-control"
-            name="startDate"
-            [(ngModel)]="festival.startDate"
-            required>
-        </div>
-    
-        <div class="col-md-6">
-          <label class="form-label" for="endDate">End Date</label>
-          <input
-            type="date"
-            id="endDate"
-            class="form-control"
-            name="endDate"
-            [(ngModel)]="festival.endDate"
-            required>
-        </div>
-
-        <div class="mt-3 d-flex">
-          <button type="submit" class="btn btn-primary">Save</button>
-          <button type="button" class="btn btn-danger ms-3" (click)="onDelete()">Delete</button>
-        </div>
+        </form>
       </div>
-    </form>
-
+    </div>
   </ng-container>
-
 </div>
 
 <ng-template #notFound>
-  <div class="alert alert-warning" role="alert">
-      Festival not found!
+  <div class="alert alert-warning mt-3" role="alert">
+    <i class="bi bi-exclamation-triangle"></i> Festival not found!
   </div>
 </ng-template>
 

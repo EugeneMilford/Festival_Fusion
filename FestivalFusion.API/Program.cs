@@ -1,4 +1,5 @@
 using FestivalFusion.API.Data;
+using FestivalFusion.API.Models.Domain;
 using FestivalFusion.API.Repositories.Implementation;
 using FestivalFusion.API.Repositories.Interface;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -10,13 +11,9 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllers();
-
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 
-// Configure Swagger with JWT Authentication Support
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -25,7 +22,6 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1"
     });
 
-    // Add JWT Authentication to Swagger
     options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -72,10 +68,12 @@ builder.Services.AddScoped<ISponsorRepository, SponsorRepository>();
 builder.Services.AddScoped<IBlogRepository, BlogRepository>();
 builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
+builder.Services.AddScoped<IPerformanceRepository, PerformanceRepository>();
+builder.Services.AddScoped<IBookingRepository, BookingRepository>();
 
-builder.Services.AddIdentityCore<IdentityUser>()
+builder.Services.AddIdentityCore<ApplicationUser>()
     .AddRoles<IdentityRole>()
-    .AddTokenProvider<DataProtectorTokenProvider<IdentityUser>>("Festival")
+    .AddTokenProvider<DataProtectorTokenProvider<ApplicationUser>>("Festival")
     .AddEntityFrameworkStores<AuthDbContext>()
     .AddDefaultTokenProviders();
 
@@ -100,33 +98,78 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudiences = new[] { "https://localhost:7164", "https://localhost:4200" },
+            ValidAudiences = new[] {
+                "https://localhost:7164",
+                "https://localhost:4200",
+                "https://festivalfusionapi.azurewebsites.net",
+                "https://festivals-ui.web.app"
+            },
             IssuerSigningKey =
             new SymmetricSecurityKey(System.Text.Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
         };
     });
 
-// Using SeriLog
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FestivalFusionPolicy", policy =>
+    {
+        policy.WithOrigins(
+            "http://localhost:4200",
+            "https://localhost:4200",
+            "http://localhost:5173",
+            "https://localhost:5173",
+            "https://festivals-ui.web.app",           
+            "https://festivals-ui.firebaseapp.com"    
+        )
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials();
+    });
+});
+
 builder.Host.UseSerilog((ctx, lc) =>
     lc.WriteTo.Console().ReadFrom.Configuration(ctx.Configuration));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// For local development
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseDeveloperExceptionPage();
+    // app.UseHttpsRedirection();
 }
+else
+{
+    app.UseHttpsRedirection();
+}
+
+// Health check and root endpoints
+app.MapGet("/", () => Results.Ok(new
+{
+    message = "Festival Fusion API is running!",
+    version = "v1",
+    swagger = "/swagger",
+    environment = app.Environment.EnvironmentName
+}));
+
+app.MapGet("/health", () => Results.Ok(new
+{
+    status = "Healthy",
+    timestamp = DateTime.UtcNow
+}));
+
+// Swagger
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Festival Fusion API v1");
+    options.RoutePrefix = "swagger";
+});
 
 app.UseHttpsRedirection();
 
-app.UseCors(options =>
-{
-    options.AllowAnyHeader();
-    options.AllowAnyOrigin();
-    options.AllowAnyMethod();
-});
+// CORS 
+app.UseCors("FestivalFusionPolicy");
 
 app.UseAuthentication();
 app.UseAuthorization();

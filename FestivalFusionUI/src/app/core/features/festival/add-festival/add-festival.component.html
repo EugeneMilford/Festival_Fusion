@@ -3,94 +3,133 @@
   <nav aria-label="breadcrumb" class="mt-3">
     <ol class="breadcrumb bg-white px-3 py-2 rounded-3 shadow-sm">
       <li class="breadcrumb-item">
-        <a routerLink="/" class="text-decoration-none fw-bold">
+        <a [routerLink]="['/home']" class="text-decoration-none fw-bold">
           <i class="bi bi-house-door"></i> Home
         </a>
       </li>
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/admin/festival']" class="text-decoration-none fw-bold">
+          Festivals
+        </a>
+      </li>
       <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">
-        Festivals
+        Add Festival
       </li>
     </ol>
   </nav>
 
-    <h3 class="mt-4 mb-4 text-center text-gradient">Add Festival</h3>
-  
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <form  #form="ngForm" (ngSubmit)="onFormSubmit()" class="p-4 rounded-4 shadow-lg bg-white">
-          <div class="row gy-4">
-  
-            <div class="col-md-6">
+  <h3 class="mt-4 mb-4 text-center text-gradient">Add Festival</h3>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <form #form="ngForm" (ngSubmit)="onFormSubmit()" class="p-4 rounded-4 shadow-lg bg-white">
+        <div class="row gy-4">
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input 
+                type="text" 
+                name="festivalName" 
+                class="form-control" 
+                id="festivalName"
+                placeholder="Festival Name" 
+                [(ngModel)]="model.festivalName"
+                required>
               <label for="festivalName">Festival Name</label>
-              <div class="form-floating">
-                <input type="text" 
-                    name="Festivalname" 
-                    class="form-control" 
-                    placeholder="Festival Name" 
-                    [(ngModel)]="model.festivalName">
-              </div>
-            </div>
-  
-            <div class="col-md-6">
-              <label for="festivalDescription">Festival Description</label>
-              <div class="form-floating">
-                <input type="text" 
-                  class="form-control" 
-                  name="Festivaldescription" 
-                  placeholder="Festival Description" 
-                  [(ngModel)]="model.festivalDescription">
-              </div>
-            </div>
-  
-            <div class="col-md-6">
-              <label for="festivalTheme">Theme</label>
-              <div class="form-floating">
-                <input type="text" 
-                  class="form-control" 
-                  name="Theme" 
-                  placeholder="Theme" 
-                  [(ngModel)]="model.theme">
-              </div>
-            </div>
-  
-            <div class="col-md-6">
-              <label for="festivalSponsor">Sponsor</label>
-              <div class="form-floating">
-                <input type="text" 
-                  class="form-control" 
-                  name="Sponsor" 
-                  placeholder="Sponsor" 
-                  [(ngModel)]="model.sponsor">
-              </div>
-            </div>
-  
-            <div class="col-md-6">
-              <label for="startDate">Start Date</label>
-              <div class="form-floating">
-                <input type="date"
-                   class="form-control"
-                   name="StartDate"
-                   placeholder="Start Date"
-                   [(ngModel)]="model.startDate">
-              </div>
-            </div>
-            
-            <div class="col-md-6">
-              <label for="endDate">End Date</label>
-              <div class="form-floating">
-                <input type="date"
-                   class="form-control"
-                   name="EndDate"
-                   placeholder="End Date"
-                   [(ngModel)]="model.endDate">
-              </div>
-            </div>
-  
-            <div class="col-12 text-center mt-4">
-              <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow">Add Festival</button>
             </div>
           </div>
-        </form>
-      </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input 
+                type="text" 
+                class="form-control" 
+                name="theme" 
+                id="theme"
+                placeholder="Theme" 
+                [(ngModel)]="model.theme"
+                required>
+              <label for="theme">Theme</label>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="form-floating">
+              <textarea 
+                class="form-control" 
+                name="festivalDescription" 
+                id="festivalDescription"
+                placeholder="Festival Description" 
+                style="height: 120px;"
+                [(ngModel)]="model.festivalDescription"
+                required></textarea>
+              <label for="festivalDescription">Festival Description</label>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="form-floating">
+              <input 
+                type="url" 
+                class="form-control" 
+                name="festivalImageUrl" 
+                id="festivalImageUrl"
+                placeholder="Festival Image URL" 
+                [(ngModel)]="model.festivalImageUrl">
+              <label for="festivalImageUrl">Festival Image URL</label>
+            </div>
+            <small class="text-muted ms-2">Paste the URL of the festival image</small>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input 
+                type="text" 
+                class="form-control" 
+                name="sponsor" 
+                id="sponsor"
+                placeholder="Sponsor" 
+                [(ngModel)]="model.sponsor"
+                required>
+              <label for="sponsor">Sponsor</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input 
+                type="date"
+                class="form-control"
+                name="startDate"
+                id="startDate"
+                placeholder="Start Date"
+                [(ngModel)]="model.startDate"
+                required>
+              <label for="startDate">Start Date</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input 
+                type="date"
+                class="form-control"
+                name="endDate"
+                id="endDate"
+                placeholder="End Date"
+                [(ngModel)]="model.endDate"
+                required>
+              <label for="endDate">End Date</label>
+            </div>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow">
+              <i class="bi bi-check-circle"></i> Add Festival
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
+</div>

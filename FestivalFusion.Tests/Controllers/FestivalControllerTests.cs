@@ -108,7 +108,7 @@ namespace FestivalFusion.Tests.Controllers
                 Sponsor = "s"
             };
 
-            festivalRepoMock.Setup(r => r.GetById(10)).ReturnsAsync(festival);
+            festivalRepoMock.Setup(r => r.GetByIdAsync(10)).ReturnsAsync(festival);
 
             var result = await controller.GetFestivalById(10);
 
@@ -121,7 +121,7 @@ namespace FestivalFusion.Tests.Controllers
         [Fact]
         public async Task GetFestivalById_NotFound_ReturnsNotFound()
         {
-            festivalRepoMock.Setup(r => r.GetById(999)).ReturnsAsync((Festival?)null);
+            festivalRepoMock.Setup(r => r.GetByIdAsync(999)).ReturnsAsync((Festival?)null);
 
             var result = await controller.GetFestivalById(999);
 

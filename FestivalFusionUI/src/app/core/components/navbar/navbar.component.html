@@ -1,41 +1,88 @@
+<!-- navbar.component.html -->
 <header id="header" class="header fixed-top">
-    <div class="branding d-flex align-items-center">
+  <div class="branding d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+      
+      <!-- Logo -->
+      <a [routerLink]="['/home']" class="logo d-flex align-items-center">
+        <!-- <img src="assets/img/logo.webp" alt=""> -->
+        <h1 class="sitename">Festival Fusion</h1>
+      </a>
 
-      <div class="container position-relative d-flex align-items-center justify-content-between">
-        <a [routerLink]="['/home']" class="logo d-flex align-items-center">
-          <!-- <img src="assets/img/logo.webp" alt=""> -->
-          <h1 class="sitename">Festival Fusion</h1>
-        </a>
-
-        <nav id="navmenu" class="navmenu">
-          <ul>
-            <li><a [routerLink]="['/home']">Home</a></li>
-            <li><a [routerLink]="['/admin/festival']">Festival</a></li>
-            <li><a [routerLink]="['/admin/artist']">Artists</a></li>
-            <li><a [routerLink]="['/admin/venue']">Venues</a></li>
-            <li><a [routerLink]="['/admin/sponsor']">Sponsors</a></li>
-            <li><a [routerLink]="['/admin/blog']">Blogs</a></li>
-            <li><a [routerLink]="['/admin/contact']">Contact Us</a></li>
-          </ul>
-          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      <!-- Navigation Menu -->
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a [routerLink]="['/home']" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+          <li><a [routerLink]="['/about']" routerLinkActive="active">About</a></li>
+          <li><a [routerLink]="['/admin/festival']" routerLinkActive="active">Festivals</a></li>
+          <li><a [routerLink]="['/admin/artist']" routerLinkActive="active">Artists</a></li>
+          <li><a [routerLink]="['/admin/venue']" routerLinkActive="active">Venues</a></li>
+          <li><a [routerLink]="['/admin/sponsor']" routerLinkActive="active">Sponsors</a></li>
+          <li><a [routerLink]="['/admin/blog']" routerLinkActive="active">Blogs</a></li>
+          <li><a [routerLink]="['/admin/contact']" routerLinkActive="active">Contact Us</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <div class="d-flex">
-        <ng-container *ngIf="user === undefined;else showLogout">
-          <!-- Show Login Button -->
-          <a [routerLink]="['/login']" class="btn btn-primary">Login</a>
-
+      <!-- User Authentication Section -->
+      <div class="d-flex align-items-center">
+        <!-- Not Logged In: Show Login Button -->
+        <ng-container *ngIf="user === undefined; else showLogout">
+          <a [routerLink]="['/login']" class="btn btn-primary">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
         </ng-container>
+        
+        <!-- Logged In: Show Account Dropdown -->
         <ng-template #showLogout>
-          <div class="d-flex align-items-center">
-            <span>{{user?.email}}</span>
-            <button class="btn btn-primary ms-3" (click)="onLogout()">Logout</button>
-
+          <div class="dropdown">
+            <button 
+              class="btn btn-outline-primary dropdown-toggle d-flex align-items-center gap-2" 
+              type="button" 
+              id="accountDropdown" 
+              data-bs-toggle="dropdown" 
+              aria-expanded="false">
+              <i class="bi bi-person-circle fs-5"></i>
+              <span class="d-none d-md-inline">{{ user?.email }}</span>
+            </button>
+            
+            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+              <!-- User Info Header -->
+              <li class="dropdown-header">
+                <div class="d-flex flex-column">
+                  <strong>{{ user?.firstName }} {{ user?.lastName }}</strong>
+                  <small class="text-muted">{{ user?.email }}</small>
+                </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              
+              <!-- My Account -->
+              <li>
+                <a class="dropdown-item" [routerLink]="['/account']">
+                  <i class="bi bi-person me-2"></i> My Account
+                </a>
+              </li>
+              
+              <!-- My Bookings -->
+              <li>
+                <a class="dropdown-item" [routerLink]="['/admin/booking']">
+                  <i class="bi bi-ticket-perforated me-2"></i> My Bookings
+                </a>
+              </li>
+              
+              <li><hr class="dropdown-divider"></li>
+              
+              <!-- Logout -->
+              <li>
+                <button class="dropdown-item text-danger" (click)="onLogout()">
+                  <i class="bi bi-box-arrow-right me-2"></i> Logout
+                </button>
+              </li>
+            </ul>
           </div>
-
         </ng-template>
+      </div>
 
-      </div>
-      </div>
     </div>
-  </header>
+  </div>
+</header>

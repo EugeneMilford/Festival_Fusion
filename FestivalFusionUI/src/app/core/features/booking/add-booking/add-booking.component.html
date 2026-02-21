@@ -1,0 +1,87 @@
+<!-- src/app/core/features/booking/add-booking/add-booking.component.html -->
+<div class="container">
+  <nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb bg-white px-3 py-2 rounded-3 shadow-sm">
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/home']" class="text-decoration-none fw-bold">
+          <i class="bi bi-house-door"></i> Home
+        </a>
+      </li>
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/admin/booking']" class="text-decoration-none fw-bold">
+          My Bookings
+        </a>
+      </li>
+      <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">
+        Book Festival
+      </li>
+    </ol>
+  </nav>
+
+  <h3 class="mt-4 mb-4 text-center">Book Festival Tickets</h3>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card mb-4 shadow-sm" *ngIf="festival">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0"><i class="bi bi-calendar-event"></i> {{ festival.festivalName }}</h5>
+        </div>
+        <div class="card-body">
+          <p><strong>Theme:</strong> {{ festival.theme }}</p>
+          <p><strong>Dates:</strong> {{ festival.startDate | date:'mediumDate' }} - {{ festival.endDate | date:'mediumDate' }}</p>
+          <p><strong>Description:</strong> {{ festival.festivalDescription }}</p>
+        </div>
+      </div>
+
+      <form #form="ngForm" (ngSubmit)="onFormSubmit()" class="p-4 rounded-4 shadow-lg bg-white">
+        <div class="row gy-4">
+          <div class="col-md-6">
+            <label for="ticketType" class="form-label">Ticket Type</label>
+            <select 
+              class="form-select" 
+              id="ticketType"
+              name="ticketType"
+              [(ngModel)]="model.ticketType"
+              required>
+              <option *ngFor="let type of ticketTypes" [value]="type.name">
+                {{ type.name }} - ${{ type.price }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="numberOfTickets" class="form-label">Number of Tickets</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="numberOfTickets"
+              name="numberOfTickets"
+              [(ngModel)]="model.numberOfTickets"
+              min="1"
+              max="10"
+              required>
+          </div>
+
+          <div class="col-12">
+            <div class="alert alert-info">
+              <h5><i class="bi bi-calculator"></i> Order Summary</h5>
+              <p class="mb-0">
+                <strong>Total Amount:</strong> ${{ calculateTotal().toFixed(2) }}
+                ({{ model.numberOfTickets }} × {{ model.ticketType }} ticket<span *ngIf="model.numberOfTickets > 1">s</span>)
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5 me-2">
+              <i class="bi bi-check-circle"></i> Confirm Booking
+            </button>
+            <a [routerLink]="['/admin/festival']" class="btn btn-secondary btn-lg px-5">
+              <i class="bi bi-x-circle"></i> Cancel
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

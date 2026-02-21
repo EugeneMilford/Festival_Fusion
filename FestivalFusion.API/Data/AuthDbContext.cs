@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FestivalFusion.API.Models.Domain;
 
 namespace FestivalFusion.API.Data
 {
-    public class AuthDbContext : IdentityDbContext
+    public class AuthDbContext : IdentityDbContext<ApplicationUser>  // Changed to generic
     {
         public AuthDbContext(DbContextOptions<AuthDbContext> options) : base(options)
         {
@@ -57,13 +58,6 @@ namespace FestivalFusion.API.Data
             builder.Entity<IdentityRole>().HasData(roles);
 
             // Seed role permissions as role claims.
-            // Using claim type "permission" and values: "View", "Add", "Edit", "Delete"
-            // Based on provided matrix:
-            // Reader  -> View
-            // Writer  -> View, Add
-            // Editor  -> View, Add, Edit, Delete
-            // Moderator -> View, Edit
-
             var roleClaims = new List<IdentityRoleClaim<string>>
             {
                 // Reader (View)
@@ -86,23 +80,25 @@ namespace FestivalFusion.API.Data
 
             builder.Entity<IdentityRoleClaim<string>>().HasData(roleClaims);
 
-            // Create an Admin User 
+            // Create an Admin User with custom fields
             var adminUserId = "113";
-            var admin = new IdentityUser()
+            var admin = new ApplicationUser()  // Changed to ApplicationUser
             {
                 Id = adminUserId,
                 UserName = "admin@mail.com",
                 Email = "admin@mail.com",
                 NormalizedEmail = "admin@mail.com".ToUpper(),
-                NormalizedUserName = "admin@mail.com".ToUpper()
+                NormalizedUserName = "admin@mail.com".ToUpper(),
+                FirstName = "Admin",
+                LastName = "User",
+                Address = "System"
             };
 
-            admin.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(admin, "Admin@123");
+            admin.PasswordHash = new PasswordHasher<ApplicationUser>().HashPassword(admin, "Admin@123");
 
-            builder.Entity<IdentityUser>().HasData(admin);
+            builder.Entity<ApplicationUser>().HasData(admin);
 
             // Give Roles To Admin
-            // Assigning Admin to Editor role so the admin has full View/Add/Edit/Delete permissions.
             var adminRoles = new List<IdentityUserRole<string>>()
             {
                 new()

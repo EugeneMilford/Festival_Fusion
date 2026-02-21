@@ -1,7 +1,6 @@
-﻿using FestivalFusion.API.Models.DTO;
-using FestivalFusion.API.Repositories.Implementation;
+﻿using FestivalFusion.API.Models.Domain;
+using FestivalFusion.API.Models.DTO;
 using FestivalFusion.API.Repositories.Interface;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,10 +10,10 @@ namespace FestivalFusion.API.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly UserManager<IdentityUser> userManager;
+        private readonly UserManager<ApplicationUser> userManager;
         private readonly ITokenRepository tokenRepository;
 
-        public AuthController(UserManager<IdentityUser> userManager,
+        public AuthController(UserManager<ApplicationUser> userManager,
             ITokenRepository tokenRepository)
         {
             this.userManager = userManager;
@@ -26,11 +25,15 @@ namespace FestivalFusion.API.Controllers
         [Route("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequestDto request)
         {
-            // Create IdentityUser object
-            var user = new IdentityUser
+            // Create ApplicationUser object
+            var user = new ApplicationUser
             {
                 UserName = request.Email?.Trim(),
-                Email = request.Email?.Trim()
+                Email = request.Email?.Trim(),
+                FirstName = request.FirstName?.Trim(),
+                LastName = request.LastName?.Trim(),
+                Address = request.Address?.Trim(),
+                PhoneNumber = request.PhoneNumber?.Trim()
             };
 
             // Create User
@@ -71,7 +74,14 @@ namespace FestivalFusion.API.Controllers
                     }
                 }
 
-                return Ok(new { Message = "User registered successfully", Email = user.Email, Roles = rolesToAssign });
+                return Ok(new
+                {
+                    Message = "User registered successfully",
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    Roles = rolesToAssign
+                });
             }
             else
             {
@@ -110,6 +120,8 @@ namespace FestivalFusion.API.Controllers
                     var response = new LoginResponseDto()
                     {
                         Email = request.Email,
+                        FirstName = identityUser.FirstName,
+                        LastName = identityUser.LastName,
                         Roles = roles.ToList(),
                         Token = jwtToken
                     };
@@ -119,10 +131,7 @@ namespace FestivalFusion.API.Controllers
             }
             ModelState.AddModelError("", "Email or Password Incorrect");
 
-
             return ValidationProblem(ModelState);
         }
-
     }
 }
-

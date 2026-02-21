@@ -1,0 +1,48 @@
+{
+  "dependencies": {
+    "mssql2": {
+      "restored": true,
+      "restoreTime": "2026-02-11T14:12:50.4387422Z"
+    },
+    "mssql3": {
+      "restored": true,
+      "restoreTime": "2026-01-07T14:26:50.4159879Z"
+    },
+    "mssql1": {
+      "restored": true,
+      "restoreTime": "2026-02-11T14:11:51.0317205Z"
+    }
+  },
+  "parameters": {
+    "mssql1.subscriptionId": {
+      "Name": "mssql1.subscriptionId",
+      "Type": "subscription",
+      "Value": "5a037e33-f9d3-480d-97c2-570e518e78e7"
+    },
+    "FestivalFusionAPI.subscriptionId": {
+      "Name": "FestivalFusionAPI.subscriptionId",
+      "Type": "subscription",
+      "Value": "5a037e33-f9d3-480d-97c2-570e518e78e7"
+    },
+    "mssql1.resourceGroupName": {
+      "Name": "mssql1.resourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "rg-FestivalFusion-dev-001"
+    },
+    "FestivalFusionAPI.resourceGroupLocation": {
+      "Name": "FestivalFusionAPI.resourceGroupLocation",
+      "Type": null,
+      "Value": "southafricanorth"
+    },
+    "FestivalFusionAPI.resourceGroupName": {
+      "Name": "FestivalFusionAPI.resourceGroupName",
+      "Type": "resourceGroup",
+      "Value": "rg-FestivalFusion-dev-001"
+    },
+    "FestivalFusionAPI.resourceName": {
+      "Name": "FestivalFusionAPI.resourceName",
+      "Type": null,
+      "Value": "FestivalFusionAPI"
+    }
+  }
+}

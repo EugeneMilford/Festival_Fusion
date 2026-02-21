@@ -87,7 +87,7 @@ namespace FestivalFusion.API.Controllers
         [Route("{id:int}")]
         public async Task<IActionResult> GetFestivalById([FromRoute] int id)
         {
-            var existingFestival = await festivalRepository.GetById(id);
+            var existingFestival = await festivalRepository.GetByIdAsync(id);
 
             if (existingFestival is null) // would return a 404 error
             {

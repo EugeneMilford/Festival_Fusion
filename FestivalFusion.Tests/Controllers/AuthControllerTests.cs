@@ -1,9 +1,9 @@
 ﻿using FestivalFusion.API.Controllers;
+using FestivalFusion.API.Models.Domain;
 using FestivalFusion.API.Models.DTO;
 using FestivalFusion.API.Repositories.Interface;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Moq;
 using System;
@@ -17,11 +17,11 @@ namespace FestivalFusion.Tests.Controllers
 {
     public class AuthControllerTests
     {
-        private static Mock<UserManager<IdentityUser>> CreateUserManagerMock()
+        private static Mock<UserManager<ApplicationUser>> CreateUserManagerMock()
         {
             // Minimal mock setup for UserManager
-            var store = new Mock<IUserStore<IdentityUser>>();
-            return new Mock<UserManager<IdentityUser>>(
+            var store = new Mock<IUserStore<ApplicationUser>>();
+            return new Mock<UserManager<ApplicationUser>>(
                 store.Object, null, null, null, null, null, null, null, null);
         }
 
@@ -50,15 +50,12 @@ namespace FestivalFusion.Tests.Controllers
                 return vpd.Errors != null && vpd.Errors.Count > 0;
             }
 
-            // If it's a ProblemDetails, it might still indicate validation
             if (obj.Value is ProblemDetails pd)
             {
-                // ProblemDetails.Status may be null in this unit-test environment, but Title/detail may be present
                 if (pd.Status.HasValue && pd.Status.Value == 400) return true;
                 if (!string.IsNullOrEmpty(pd.Title) || !string.IsNullOrEmpty(pd.Detail)) return true;
             }
 
-            // As a last resort, check ModelState on controller (not applicable here)
             return false;
         }
 
@@ -70,12 +67,12 @@ namespace FestivalFusion.Tests.Controllers
 
             // CreateAsync succeeds
             userManagerMock
-                .Setup(um => um.CreateAsync(It.IsAny<IdentityUser>(), It.IsAny<string>()))
+                .Setup(um => um.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Success);
 
             // AddToRoleAsync succeeds for any role
             userManagerMock
-                .Setup(um => um.AddToRoleAsync(It.IsAny<IdentityUser>(), It.IsAny<string>()))
+                .Setup(um => um.AddToRoleAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Success);
 
             var controller = new AuthController(userManagerMock.Object, tokenRepoMock.Object);
@@ -84,6 +81,10 @@ namespace FestivalFusion.Tests.Controllers
             {
                 Email = "test@example.com",
                 Password = "Password!23",
+                FirstName = "John",
+                LastName = "Doe",
+                Address = "123 Main St",
+                PhoneNumber = "1234567890",
                 Roles = new[] { "Reader", "Writer" }
             };
 
@@ -92,9 +93,13 @@ namespace FestivalFusion.Tests.Controllers
             var ok = Assert.IsType<OkObjectResult>(result);
             Assert.NotNull(ok.Value);
 
-            // Use reflection to read anonymous object's Email property (works for anonymous objects)
+            // Reflection used to read anonymous object's Email property (works for anonymous objects)
             var emailVal = GetAnonymousProperty(ok.Value!, "Email") as string;
             Assert.Equal("test@example.com", emailVal);
+
+            // Check FirstName
+            var firstNameVal = GetAnonymousProperty(ok.Value!, "FirstName") as string;
+            Assert.Equal("John", firstNameVal);
 
             // Roles might be returned as array; attempt to read via reflection
             var rolesObj = GetAnonymousProperty(ok.Value!, "Roles");
@@ -108,7 +113,7 @@ namespace FestivalFusion.Tests.Controllers
             var tokenRepoMock = new Mock<ITokenRepository>();
 
             userManagerMock
-                .Setup(um => um.CreateAsync(It.IsAny<IdentityUser>(), It.IsAny<string>()))
+                .Setup(um => um.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(IdentityResult.Success);
 
             var controller = new AuthController(userManagerMock.Object, tokenRepoMock.Object);
@@ -117,6 +122,10 @@ namespace FestivalFusion.Tests.Controllers
             {
                 Email = "test2@example.com",
                 Password = "Password!23",
+                FirstName = "Jane",
+                LastName = "Smith",
+                Address = "456 Oak Ave",
+                PhoneNumber = "0987654321",
                 Roles = new[] { "InvalidRole" } // not in validRoles list
             };
 
@@ -137,7 +146,7 @@ namespace FestivalFusion.Tests.Controllers
             // CreateAsync fails with an error
             var failed = IdentityResult.Failed(new IdentityError { Description = "Bad password" });
             userManagerMock
-                .Setup(um => um.CreateAsync(It.IsAny<IdentityUser>(), It.IsAny<string>()))
+                .Setup(um => um.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(failed);
 
             var controller = new AuthController(userManagerMock.Object, tokenRepoMock.Object);
@@ -146,6 +155,10 @@ namespace FestivalFusion.Tests.Controllers
             {
                 Email = "bad@example.com",
                 Password = "weak",
+                FirstName = "Bad",
+                LastName = "User",
+                Address = "No Address",
+                PhoneNumber = "0000000000",
                 Roles = null
             };
 
@@ -161,22 +174,30 @@ namespace FestivalFusion.Tests.Controllers
             var userManagerMock = CreateUserManagerMock();
             var tokenRepoMock = new Mock<ITokenRepository>();
 
-            var identityUser = new IdentityUser { Email = "login@example.com", UserName = "login@example.com" };
+            var identityUser = new ApplicationUser
+            {
+                Email = "login@example.com",
+                UserName = "login@example.com",
+                FirstName = "Login",
+                LastName = "User",
+                Address = "Login Address",
+                PhoneNumber = "1112223333"
+            };
 
             userManagerMock
                 .Setup(um => um.FindByEmailAsync(It.Is<string>(s => s == "login@example.com")))
                 .ReturnsAsync(identityUser);
 
             userManagerMock
-                .Setup(um => um.CheckPasswordAsync(It.IsAny<IdentityUser>(), It.IsAny<string>()))
+                .Setup(um => um.CheckPasswordAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()))
                 .ReturnsAsync(true);
 
             userManagerMock
-                .Setup(um => um.GetRolesAsync(It.IsAny<IdentityUser>()))
+                .Setup(um => um.GetRolesAsync(It.IsAny<ApplicationUser>()))
                 .ReturnsAsync(new List<string> { "Reader", "Writer" });
 
             tokenRepoMock
-                .Setup(tr => tr.CreateJwtToken(It.IsAny<IdentityUser>(), It.IsAny<List<string>>()))
+                .Setup(tr => tr.CreateJwtToken(It.IsAny<ApplicationUser>(), It.IsAny<List<string>>()))
                 .Returns("mocked-jwt-token");
 
             var controller = new AuthController(userManagerMock.Object, tokenRepoMock.Object);
@@ -192,6 +213,8 @@ namespace FestivalFusion.Tests.Controllers
             var ok = Assert.IsType<OkObjectResult>(result);
             var dto = Assert.IsType<LoginResponseDto>(ok.Value);
             Assert.Equal("mocked-jwt-token", dto.Token);
+            Assert.Equal("Login", dto.FirstName);
+            Assert.Equal("User", dto.LastName);
             Assert.Contains("Reader", dto.Roles);
         }
 
@@ -204,7 +227,7 @@ namespace FestivalFusion.Tests.Controllers
             // User not found
             userManagerMock
                 .Setup(um => um.FindByEmailAsync(It.IsAny<string>()))
-                .ReturnsAsync((IdentityUser?)null);
+                .ReturnsAsync((ApplicationUser?)null);
 
             var controller = new AuthController(userManagerMock.Object, tokenRepoMock.Object);
 

@@ -27,6 +27,10 @@ export class RegisterComponent {
     this.model = {
       email: '',
       password: '',
+      firstName: '',
+      lastName: '',
+      address: '',
+      phoneNumber: '',
       roles: []
     };
 
@@ -52,6 +56,7 @@ export class RegisterComponent {
 
     console.log('📝 Registering user...');
     console.log('📧 Email:', this.model.email);
+    console.log('👤 Name:', this.model.firstName, this.model.lastName);
     console.log('🎭 Roles:', this.model.roles);
 
     this.authService.register(this.model)

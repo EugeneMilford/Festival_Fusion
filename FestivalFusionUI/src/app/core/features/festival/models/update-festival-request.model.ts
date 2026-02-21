@@ -1,6 +1,6 @@
-export interface UpdateFestivalRequest{
+export interface UpdateFestivalRequest {
     festivalName: string;
-    festivalImageUrl: string,
+    festivalImageUrl: string;
     festivalDescription: string;
     theme: string;
     startDate: string;

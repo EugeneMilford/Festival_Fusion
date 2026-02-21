@@ -1,50 +1,61 @@
+<!-- login.component.html -->
 <div class="container">
-    <div class="mt-5">
-      <div class="col-12 col-md-6 col-lg-4 mx-auto">
-        <h1>Welcome Back</h1>
-  
-        <form #form="ngForm" (ngSubmit)="onFormSubmit()">
-          <div class="mt-3">
-            <label for="email" class="form-label">
-              <i class="bi bi-envelope"></i> Email Address
-            </label>
-            <input 
-              type="email" 
-              class="form-control" 
-              id="email" 
-              name="email"
-              placeholder="Enter your email"
-              [(ngModel)]="model.email"
-              required>
-          </div>
-  
-          <div class="mt-3">
-            <label for="password" class="form-label">
-              <i class="bi bi-lock"></i> Password
-            </label>
-            <input 
-              type="password" 
-              class="form-control" 
-              id="password" 
-              name="password"
-              placeholder="Enter your password"
-              [(ngModel)]="model.password"
-              required>
-          </div>
-  
-          <div class="mt-3">
-            <button type="submit" class="btn btn-primary" [disabled]="!form.valid">
-              Login
-            </button>
-          </div>
-        </form>
-  
-        <!-- Optional: Sign up link -->
-        <div class="text-center mt-4 signup-prompt">
-          <p>Don't have an account? <a [routerLink]="['/register']" class="signup-link">Sign Up</a></p>
+  <div class="mt-5">
+    <div class="col-12 col-md-6 col-lg-5 mx-auto">
+      <h1>Login</h1>
+      <p class="text-muted">Welcome back to Festival Fusion</p>
+
+      <!-- Error Message -->
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+      </div>
+
+      <form #form="ngForm" (ngSubmit)="onFormSubmit()">
+        <!-- Email -->
+        <div class="mt-3">
+          <label for="email" class="form-label">
+            <i class="bi bi-envelope"></i> Email Address
+          </label>
+          <input 
+            type="email" 
+            class="form-control" 
+            id="email" 
+            name="email"
+            placeholder="Enter your email"
+            [(ngModel)]="model.email"
+            required
+            email>
         </div>
+
+        <!-- Password -->
+        <div class="mt-3">
+          <label for="password" class="form-label">
+            <i class="bi bi-lock"></i> Password
+          </label>
+          <input 
+            type="password" 
+            class="form-control" 
+            id="password" 
+            name="password"
+            placeholder="Enter your password"
+            [(ngModel)]="model.password"
+            required
+            minlength="6">
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-3">
+          <button type="submit" class="btn btn-primary w-100" [disabled]="!form.valid">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </button>
+        </div>
+      </form>
+
+      <!-- Register Link -->
+      <div class="text-center mt-4">
+        <p>Don't have an account? <a [routerLink]="['/register']" class="text-decoration-none">Register</a></p>
       </div>
     </div>
   </div>
-
+</div>
 

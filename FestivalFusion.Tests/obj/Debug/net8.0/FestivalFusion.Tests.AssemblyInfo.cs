@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FestivalFusion.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c89c7cf534a26a9052c0a6718e363dcb3c7bdb70")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4e92cf7d154505225c1ba73cb2581d73a617f394")]
 [assembly: System.Reflection.AssemblyProductAttribute("FestivalFusion.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FestivalFusion.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

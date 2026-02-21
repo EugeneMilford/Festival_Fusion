@@ -1,5 +1,7 @@
 export interface RegisterResponse {
-    token: string;
-    email: string;
-    roles: string[];
-  }
+  message: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  roles: string[];
+}

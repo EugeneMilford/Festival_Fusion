@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Kd9m1hLqwyg=",
+  "dgSpecHash": "p/2miBrPU5Q=",
   "success": true,
   "projectFilePath": "D:\\Projects\\FestivalFusion\\FestivalFusion.Tests\\FestivalFusion.Tests.csproj",
   "expectedPackageFiles": [
@@ -13,6 +13,7 @@
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\8.0.18\\microsoft.aspnetcore.cryptography.keyderivation.8.0.18.nupkg.sha512",
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\8.0.18\\microsoft.aspnetcore.identity.entityframeworkcore.8.0.18.nupkg.sha512",
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\1.1.1\\microsoft.bcl.asyncinterfaces.1.1.1.nupkg.sha512",
+    "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\3.11.0\\microsoft.codeanalysis.analyzers.3.11.0.nupkg.sha512",
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.codecoverage\\17.8.0\\microsoft.codecoverage.17.8.0.nupkg.sha512",
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.data.sqlclient\\5.1.6\\microsoft.data.sqlclient.5.1.6.nupkg.sha512",
     "C:\\Users\\gmilf\\.nuget\\packages\\microsoft.data.sqlclient.sni.runtime\\5.1.1\\microsoft.data.sqlclient.sni.runtime.5.1.1.nupkg.sha512",

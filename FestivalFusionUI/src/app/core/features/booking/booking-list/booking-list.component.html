@@ -1,0 +1,196 @@
+<div class="container">
+  <nav aria-label="breadcrumb" class="mt-3">
+    <ol class="breadcrumb bg-white px-3 py-2 rounded-3 shadow-sm">
+      <li class="breadcrumb-item">
+        <a [routerLink]="['/home']" class="text-decoration-none fw-bold">
+          <i class="bi bi-house-door"></i> Home
+        </a>
+      </li>
+      <li class="breadcrumb-item active fw-bold text-dark" aria-current="page">
+        My Bookings
+      </li>
+    </ol>
+  </nav>
+
+  <h1 class="mt-3 mb-4">My Bookings</h1>
+
+  <div class="d-flex justify-content-end mb-3">
+    <a [routerLink]="['/admin/festival']" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Book New Festival
+    </a>
+  </div>
+
+  <ng-container *ngIf="bookings$ | async as bookings">
+    <div *ngIf="bookings.length === 0" class="alert alert-info">
+      <i class="bi bi-info-circle"></i> You haven't made any bookings yet. 
+      <a [routerLink]="['/admin/festival']" class="alert-link">Browse festivals</a> to make your first booking!
+    </div>
+
+    <div class="row" *ngIf="bookings.length > 0">
+      <div class="col-12" *ngFor="let booking of bookings">
+        <div class="card mb-3 shadow-sm">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <h5 class="card-title mb-2">
+                  <i class="bi bi-calendar-event"></i> {{ booking.festivalName }}
+                </h5>
+                
+                <p class="card-text text-muted mb-2" *ngIf="booking.performanceTitle">
+                  <small>
+                    <i class="bi bi-music-note"></i>
+                    Performance: <strong>{{ booking.performanceTitle }}</strong>
+                    <span *ngIf="booking.artistName"> by {{ booking.artistName }}</span>
+                  </small>
+                </p>
+                
+                <p class="card-text text-muted mb-2">
+                  <small>
+                    <i class="bi bi-calendar-range"></i>
+                    {{ booking.festivalStartDate | date:'mediumDate' }} - {{ booking.festivalEndDate | date:'mediumDate' }}
+                  </small>
+                </p>
+                <p class="card-text mb-2">
+                  <strong>Tickets:</strong> {{ booking.numberOfTickets }} × {{ booking.ticketType }}
+                </p>
+                <p class="card-text mb-2">
+                  <strong>Booked on:</strong> {{ booking.bookingDate | date:'medium' }}
+                </p>
+              </div>
+
+              <div class="col-md-3">
+                <div class="mb-2">
+                  <span class="badge {{ getStatusBadgeClass(booking.bookingStatus) }}">
+                    <i class="bi bi-info-circle"></i> {{ booking.bookingStatus }}
+                  </span>
+                </div>
+                <div class="mb-2">
+                  <span class="badge {{ getPaymentBadgeClass(booking.paymentStatus) }}">
+                    <i class="bi bi-credit-card"></i> {{ booking.paymentStatus }}
+                  </span>
+                </div>
+                <p class="mb-0">
+                  <strong class="text-success">Total: ${{ booking.totalPrice.toFixed(2) }}</strong>
+                </p>
+              </div>
+
+              <div class="col-md-3 text-end">
+                <button 
+                  class="btn btn-sm btn-outline-primary mb-2 w-100"
+                  (click)="openBookingModal(booking)">
+                  <i class="bi bi-eye"></i> View Details
+                </button>
+                
+                <button 
+                  class="btn btn-sm btn-outline-danger w-100"
+                  (click)="onCancelBooking(booking.bookingId)"
+                  *ngIf="booking.bookingStatus.toLowerCase() !== 'cancelled'">
+                  <i class="bi bi-x-circle"></i> Cancel Booking
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+<!-- Booking Details Modal -->
+<div class="modal fade" 
+     id="bookingModal" 
+     tabindex="-1" 
+     aria-labelledby="bookingModalLabel" 
+     aria-hidden="true"
+     *ngIf="selectedBooking">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h3 class="modal-title" id="bookingModalLabel">
+          <i class="bi bi-receipt"></i> Booking Details
+        </h3>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <h5 class="text-primary">{{ selectedBooking.festivalName }}</h5>
+            
+            <div *ngIf="selectedBooking.performanceTitle" class="alert alert-info mb-2">
+              <strong><i class="bi bi-music-note"></i> Performance:</strong> {{ selectedBooking.performanceTitle }}<br>
+              <strong><i class="bi bi-person"></i> Artist:</strong> {{ selectedBooking.artistName || 'N/A' }}
+            </div>
+            
+            <p class="mb-1">
+              <i class="bi bi-calendar-range"></i>
+              <strong>Festival Dates:</strong><br>
+              {{ selectedBooking.festivalStartDate | date:'fullDate' }} -<br>
+              {{ selectedBooking.festivalEndDate | date:'fullDate' }}
+            </p>
+          </div>
+          <div class="col-md-6 text-end">
+            <div class="mb-2">
+              <span class="badge {{ getStatusBadgeClass(selectedBooking.bookingStatus) }} fs-6">
+                {{ selectedBooking.bookingStatus }}
+              </span>
+            </div>
+            <div>
+              <span class="badge {{ getPaymentBadgeClass(selectedBooking.paymentStatus) }} fs-6">
+                {{ selectedBooking.paymentStatus }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p class="mb-1">
+              <i class="bi bi-ticket-perforated"></i>
+              <strong>Ticket Type:</strong> {{ selectedBooking.ticketType }}
+            </p>
+            <p class="mb-1">
+              <i class="bi bi-hash"></i>
+              <strong>Number of Tickets:</strong> {{ selectedBooking.numberOfTickets }}
+            </p>
+          </div>
+          <div class="col-md-6">
+            <p class="mb-1">
+              <i class="bi bi-calendar-check"></i>
+              <strong>Booking Date:</strong> {{ selectedBooking.bookingDate | date:'medium' }}
+            </p>
+            <p class="mb-1">
+              <i class="bi bi-hash"></i>
+              <strong>Booking ID:</strong> {{ selectedBooking.bookingId }}
+            </p>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="row">
+          <div class="col-12 text-end">
+            <h4 class="text-success">
+              <i class="bi bi-currency-dollar"></i>
+              Total Amount: ${{ selectedBooking.totalPrice.toFixed(2) }}
+            </h4>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          <i class="bi bi-x-circle"></i> Close
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-danger"
+          (click)="onCancelBooking(selectedBooking.bookingId)"
+          data-bs-dismiss="modal"
+          *ngIf="selectedBooking.bookingStatus.toLowerCase() !== 'cancelled'">
+          <i class="bi bi-x-circle"></i> Cancel Booking
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Festival } from '../models/festival.model';
 import { FestivalService } from '../services/festival.service';
@@ -9,7 +9,7 @@ import { UpdateFestivalRequest } from '../models/update-festival-request.model';
 
 @Component({
   selector: 'app-edit-festival',
-  imports: [FormsModule,NgIf],
+  imports: [FormsModule, NgIf, RouterLink],
   templateUrl: './edit-festival.component.html',
   styleUrl: './edit-festival.component.css'
 })

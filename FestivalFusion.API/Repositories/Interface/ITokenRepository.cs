@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using FestivalFusion.API.Models.Domain;
 
 namespace FestivalFusion.API.Repositories.Interface
 {
     public interface ITokenRepository
     {
-        string CreateJwtToken(IdentityUser user, List<string> roles);
+        string CreateJwtToken(ApplicationUser user, List<string> roles);
     }
 }

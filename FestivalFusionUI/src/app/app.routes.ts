@@ -19,6 +19,10 @@ import { EditBlogComponent } from './core/features/blog/edit-blog/edit-blog.comp
 import { LoginComponent } from './core/features/auth/login/login.component';
 import { WelcomeComponent } from './core/components/welcome/welcome/welcome.component';
 import { RegisterComponent } from './core/features/auth/register/register.component';
+import { AccountComponent } from './core/features/account/account/account.component';
+import { BookingListComponent } from './core/features/booking/booking-list/booking-list.component';
+import { AddBookingComponent } from './core/features/booking/add-booking/add-booking.component';
+import { AboutComponent } from './core/features/about/about.component';
 
 export const routes: Routes = [
     // Default route - redirect to welcome
@@ -42,6 +46,10 @@ export const routes: Routes = [
     {
         path: 'home',
         component: HomeComponent
+    },
+    {
+        path: 'about',
+        component: AboutComponent
     },
     {
         path: 'admin/festival',
@@ -107,6 +115,19 @@ export const routes: Routes = [
         path: 'admin/blog/:id',
         component: EditBlogComponent
     },
+    {
+        path: 'account',
+        component: AccountComponent
+    },
+    {
+        path: 'admin/booking',
+        component: BookingListComponent
+    },
+    {
+        path: 'admin/booking/add/:festivalId',
+        component: AddBookingComponent
+    },
+
     // Wildcard route - redirect any unknown routes to welcome
     {
         path: '**',
